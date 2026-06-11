@@ -1,211 +1,410 @@
-
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sekolah Ambatuner</title>
+    <title>SMK Nusantara Digital | Excellence in Innovation</title>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Animate.css for animations -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0f172a',
+                            light: '#1e293b',
+                            dark: '#020617',
+                        },
+                        maroon: {
+                            DEFAULT: '#7f1d1d',
+                            light: '#991b1b',
+                        },
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f1c40f',
+                            soft: '#fef3c7',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <!-- Alpine.js for interactivity -->
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .light .glass {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(15, 23, 42, 0.05);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(to right, #d4af37, #f1c40f, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.1) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .image-overlay {
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+        }
+    </style>
 </head>
-<body class="font-sans antialiased bg-gray-100">
-    <!-- Section: Navigation Bar -->
-    <header class="fixed w-full bg-white bg-opacity-90 backdrop-blur-md shadow-md z-50">
-      <div class="container mx-auto flex justify-between items-center p-4">
-        <!-- Logo Sekolah -->
-        <a href="#home" class="text-2xl font-bold text-blue-600">Sekolah Ambatuner</a>
-        <!-- Menu Navigasi -->
-        <nav class="space-x-6 hidden md:flex">
-          <a href="#home" class="hover:text-blue-500">Home</a>
-          <a href="#tentang" class="hover:text-blue-500">Tentang</a>
-          <a href="#fasilitas" class="hover:text-blue-500">Fasilitas</a>
-          <a href="#akademik" class="hover:text-blue-500">Akademik</a>
-          <a href="#kontak" class="hover:text-blue-500">Kontak</a>
+<body x-data="{ darkMode: true }" :class="{ 'dark': darkMode, 'light': !darkMode }" class="font-sans antialiased text-slate-300 bg-navy-dark transition-colors duration-700">
+
+    <!-- Section: Navbar -->
+    <header x-data="{ mobileMenuOpen: false, scrolled: false }" 
+            @scroll.window="scrolled = (window.pageYOffset > 20)"
+            :class="{ 'glass shadow-2xl py-2': scrolled, 'bg-transparent py-5': !scrolled }"
+            class="fixed w-full z-50 transition-all duration-500">
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-3 group">
+            <div class="w-12 h-12 bg-navy rounded-2xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-all duration-500 border border-gold/30">
+                <i class="fas fa-graduation-cap text-gold text-2xl"></i>
+            </div>
+            <div class="flex flex-col">
+                <span :class="scrolled ? 'text-white' : 'text-white'" class="font-display font-black text-xl leading-none tracking-tight">SMK NUSANTARA</span>
+                <span class="text-[10px] font-bold tracking-[0.3em] text-gold uppercase mt-1">Digital Academy</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-10">
+          <template x-for="item in ['Home', 'Profil', 'Jurusan', 'Berita', 'Galeri', 'Kontak']">
+            <a :href="'#' + item.toLowerCase()" 
+               class="text-sm font-bold transition-colors uppercase tracking-widest hover:text-gold"
+               :class="scrolled ? 'text-slate-300' : 'text-slate-200'" x-text="item"></a>
+          </template>
+          
+          <div class="h-8 w-px bg-white/10 mx-2"></div>
+
+          <!-- Mode Toggle -->
+          <button @click="darkMode = !darkMode" class="w-12 h-12 rounded-2xl flex items-center justify-center hover:bg-white/5 transition-all text-gold border border-white/5 shadow-inner">
+            <i class="fas" :class="darkMode ? 'fa-sun text-xl' : 'fa-moon text-xl'"></i>
+          </button>
+
+          <a href="#kontak" class="bg-maroon hover:bg-maroon-light text-white px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-[0.2em] transition-all transform hover:scale-105 shadow-xl shadow-maroon/20 border border-white/10">PPDB 2026</a>
         </nav>
-        <!-- Tombol CTA -->
-        <a href="#kontak" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Pendaftaran</a>
+
+        <!-- Mobile Controls -->
+        <div class="flex items-center space-x-4 lg:hidden">
+            <button @click="darkMode = !darkMode" class="p-3 text-gold">
+                <i class="fas" :class="darkMode ? 'fa-sun text-xl' : 'fa-moon text-xl'"></i>
+            </button>
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="p-3 text-white transition-transform" :class="mobileMenuOpen ? 'rotate-90' : ''">
+              <i class="fas" :class="mobileMenuOpen ? 'fa-times text-2xl' : 'fa-bars text-2xl'"></i>
+            </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Overlay -->
+      <div x-show="mobileMenuOpen" x-cloak
+           x-transition:enter="transition ease-out duration-300"
+           x-transition:enter-start="opacity-0 translate-x-full"
+           x-transition:enter-end="opacity-100 translate-x-0"
+           class="lg:hidden fixed inset-0 z-40 bg-navy-dark/95 backdrop-blur-xl flex flex-col items-center justify-center space-y-8">
+          <template x-for="item in ['Home', 'Profil', 'Jurusan', 'Berita', 'Galeri', 'Kontak']">
+            <a :href="'#' + item.toLowerCase()" @click="mobileMenuOpen = false" class="text-white font-black text-3xl uppercase tracking-tighter hover:text-gold transition-colors" x-text="item"></a>
+          </template>
+          <a href="#kontak" @click="mobileMenuOpen = false" class="bg-gold text-navy px-12 py-5 rounded-3xl font-black uppercase tracking-widest text-lg shadow-2xl">Daftar Sekarang</a>
+          <button @click="mobileMenuOpen = false" class="absolute top-10 right-10 text-white/50 hover:text-white transition-colors">
+              <i class="fas fa-times text-3xl"></i>
+          </button>
       </div>
     </header>
 
     <!-- Section: Hero -->
-    <section id="home" class="h-screen relative bg-cover bg-center flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1613896527026-f195d5c818ed?auto=compress&amp;cs=tinysrgb&amp;w=1600');">
-      <!-- Overlay -->
-      <div class="absolute inset-0 bg-black opacity-60"></div>
-      <!-- Hero Content -->
-      <div class="relative text-center px-4">
-        <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 animate__animated animate__fadeInDown">Selamat Datang di Sekolah Ambatuner</h1>
-        <p class="text-xl md:text-2xl text-white mb-6 animate__animated animate__fadeInDown animate__delay-1s">Mewujudkan Generasi Cerdas dan Unggul</p>
-        <div class="space-x-4">
-          <a href="#kontak" class="bg-blue-500 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-600">Daftar Sekarang</a>
-          <a href="#tentang" class="border border-white text-white px-6 py-3 rounded-full font-medium hover:bg-white hover:text-gray-800 transition">Pelajari Lebih</a>
-        </div>
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-30 scale-105 animate-pulse" style="animation-duration: 10s;" alt="SMK Nusantara Digital">
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-dark/40 via-navy-dark/80 to-navy-dark"></div>
+        <div class="absolute inset-0 hero-pattern opacity-50"></div>
       </div>
-    </section>
-
-    <!-- Section: Sambutan Kepala Sekolah -->
-    <section id="tentang" class="py-16 bg-white">
-      <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
-        <!-- Foto Kepala Sekolah -->
-        <div class="md:w-1/3 mb-8 md:mb-0 text-center">
-          <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=compress&amp;cs=tinysrgb&amp;w=500" alt="Kepala Sekolah" class="w-48 h-48 rounded-full mx-auto shadow-lg">
-        </div>
-        <!-- Teks Sambutan -->
-        <div class="md:w-2/3 md:pl-12">
-          <h2 class="text-3xl font-bold text-gray-800 mb-4">Sambutan Kepala Sekolah</h2>
-          <p class="text-gray-700 mb-4">Assalamualaikum warahmatullahi wabarakatuh. Dengan penuh syukur kami mengucapkan selamat datang di website resmi Sekolah Premium Modern. Kami berkomitmen memberikan pendidikan terbaik dan fasilitas lengkap untuk mencetak generasi unggul dan berprestasi.</p>
-          <p class="text-gray-700 mb-2">Kehadiran Anda di sini menjadi kebanggaan kami. Semoga informasi di website ini membantu dan menginspirasi.</p>
-          <!-- Tanda Tangan Digital -->
-          <p class="text-lg font-semibold mt-6 italic">Dr. Budi Raharjo</p>
-          <p class="text-gray-600">Kepala Sekolah</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Fasilitas Unggulan -->
-    <section id="fasilitas" class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4 text-center">
-        <h2 class="text-3xl font-bold text-gray-800 mb-8">Fasilitas Unggulan</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="p-6 bg-white rounded-lg shadow-lg transform hover:scale-105 transition">
-            <i class="fas fa-desktop fa-3x text-blue-500 mb-4"></i>
-            <h3 class="text-xl font-semibold mb-2">Lab Komputer</h3>
-            <p class="text-gray-600">Laboratorium komputer dengan perangkat modern dan koneksi internet cepat.</p>
+      
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="max-w-4xl mx-auto text-center animate__animated animate__zoomIn">
+          <div class="inline-flex items-center space-x-3 bg-white/5 border border-white/10 px-6 py-2 rounded-full mb-10 backdrop-blur-md">
+              <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-gold"></span>
+              </span>
+              <span class="text-gold font-black uppercase tracking-[0.4em] text-[10px]">Eksplorasi Tanpa Batas</span>
           </div>
-          <div class="p-6 bg-white rounded-lg shadow-lg transform hover:scale-105 transition">
-            <i class="fas fa-book-open fa-3x text-blue-500 mb-4"></i>
-            <h3 class="text-xl font-semibold mb-2">Perpustakaan Digital</h3>
-            <p class="text-gray-600">Akses buku elektronik dan jurnal online untuk mendukung proses belajar.</p>
-          </div>
-          <div class="p-6 bg-white rounded-lg shadow-lg transform hover:scale-105 transition">
-            <i class="fas fa-futbol fa-3x text-blue-500 mb-4"></i>
-            <h3 class="text-xl font-semibold mb-2">Lapangan Olahraga</h3>
-            <p class="text-gray-600">Lapangan serbaguna untuk kegiatan olahraga dan ekstrakurikuler fisik.</p>
-          </div>
-          <div class="p-6 bg-white rounded-lg shadow-lg transform hover:scale-105 transition">
-            <i class="fas fa-flask fa-3x text-blue-500 mb-4"></i>
-            <h3 class="text-xl font-semibold mb-2">Laboratorium IPA</h3>
-            <p class="text-gray-600">Laboratorium sains lengkap untuk praktikum kimia, fisika, dan biologi.</p>
+          <h1 class="text-6xl md:text-8xl font-display font-black text-white mb-10 leading-[0.9] tracking-tighter">
+            THE <span class="text-gradient-gold italic">SMART</span> SCHOOL
+          </h1>
+          <p class="text-xl md:text-2xl text-slate-400 mb-14 leading-relaxed max-w-2xl mx-auto font-medium">
+            Mencetak talenta digital terbaik dengan kurikulum industri berstandar global. Bersiaplah untuk memimpin masa depan.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <a href="#kontak" class="w-full sm:w-auto bg-gold hover:bg-gold-light text-navy px-12 py-5 rounded-[2rem] font-black transition-all transform hover:-translate-y-2 shadow-[0_20px_50px_rgba(212,175,55,0.2)] flex items-center justify-center text-lg">
+              JOIN ACADEMY <i class="fas fa-arrow-right ml-4"></i>
+            </a>
+            <a href="#profil" class="w-full sm:w-auto bg-white/5 hover:bg-white/10 text-white border border-white/20 backdrop-blur-md px-12 py-5 rounded-[2rem] font-black transition-all flex items-center justify-center text-lg">
+              OUR STORY
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section: Prestasi Sekolah -->
-    <section id="akademik" class="py-16 bg-white">
-      <div class="container mx-auto px-4 text-center">
-        <h2 class="text-3xl font-bold text-gray-800 mb-8">Prestasi Sekolah</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div x-data="{ count: 0 }" x-init="let target=1500, step=50; const timer=setInterval(() => { if(count<target) { count += step; } else { clearInterval(timer); } }, 50)" class="p-6 bg-blue-50 rounded-lg shadow">
-            <h3 class="text-4xl font-bold text-blue-600 mb-2" x-text="count">0</h3>
-            <p class="text-gray-700">Siswa Terdaftar</p>
-          </div>
-          <div x-data="{ count: 0 }" x-init="let target=80, step=2; const timer=setInterval(() => { if(count<target) { count += step; } else { clearInterval(timer); } }, 40)" class="p-6 bg-blue-50 rounded-lg shadow">
-            <h3 class="text-4xl font-bold text-blue-600 mb-2" x-text="count">0</h3>
-            <p class="text-gray-700">Guru & Staf</p>
-          </div>
-          <div x-data="{ count: 0 }" x-init="let target=45, step=1; const timer=setInterval(() => { if(count<target) { count += step; } else { clearInterval(timer); } }, 50)" class="p-6 bg-blue-50 rounded-lg shadow">
-            <h3 class="text-4xl font-bold text-blue-600 mb-2" x-text="count">0</h3>
-            <p class="text-gray-700">Prestasi Juara</p>
-          </div>
-          <div x-data="{ count: 0 }" x-init="let target=20, step=1; const timer=setInterval(() => { if(count<target) { count += step; } else { clearInterval(timer); } }, 100)" class="p-6 bg-blue-50 rounded-lg shadow">
-            <h3 class="text-4xl font-bold text-blue-600 mb-2" x-text="count">0</h3>
-            <p class="text-gray-700">Ekstrakurikuler</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Berita & Pengumuman Terbaru -->
-    <section id="berita" class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4 text-center">
-        <h2 class="text-3xl font-bold text-gray-800 mb-8">Berita & Pengumuman Terbaru</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Card 1 -->
-          <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Berita 1" class="w-full h-48 object-cover">
-            <div class="p-4 text-left">
-              <p class="text-sm text-gray-500 mb-2">15 Jul 2025 | Akademik</p>
-              <h3 class="font-semibold text-xl text-gray-800 mb-2">Ujian Nasional Sukses Dilaksanakan</h3>
-              <p class="text-gray-700 mb-4">Para siswa dengan semangat mengikuti Ujian Nasional dengan hasil memuaskan.</p>
-              <a href="#" class="text-blue-600 font-medium">Baca Selengkapnya</a>
+    <!-- Section: Sambutan (Premium) -->
+    <section id="profil" class="py-40 bg-navy-dark relative overflow-hidden">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center gap-24">
+          <!-- Image -->
+          <div class="lg:w-1/2 relative group">
+            <div class="relative z-10 rounded-[4rem] overflow-hidden shadow-2xl border-[12px] border-white/5 aspect-[4/5]">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800&auto=format&fit=crop" alt="Drs. Hendra Wijaya" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 image-overlay"></div>
+                <div class="absolute bottom-10 left-10">
+                    <p class="text-gold font-black uppercase tracking-widest text-xs mb-2">Principal</p>
+                    <h4 class="text-3xl font-display font-black text-white leading-tight">Drs. Hendra Wijaya, M.Pd.</h4>
+                </div>
             </div>
+            <!-- Decorative Elements -->
+            <div class="absolute -top-10 -left-10 w-64 h-64 bg-maroon/20 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-gold/10 rounded-full blur-[120px]"></div>
           </div>
-          <!-- Card 2 -->
-          <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-            <img src="https://images.unsplash.com/photo-1659070953831-dd4fa16222fb?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Berita 2" class="w-full h-48 object-cover">
-            <div class="p-4 text-left">
-              <p class="text-sm text-gray-500 mb-2">10 Jun 2025 | Prestasi</p>
-              <h3 class="font-semibold text-xl text-gray-800 mb-2">Tim Robotika Juara Nasional</h3>
-              <p class="text-gray-700 mb-4">Tim robotika sekolah berhasil meraih juara di kompetisi tingkat nasional.</p>
-              <a href="#" class="text-blue-600 font-medium">Baca Selengkapnya</a>
-            </div>
-          </div>
-          <!-- Card 3 -->
-          <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Berita 3" class="w-full h-48 object-cover">
-            <div class="p-4 text-left">
-              <p class="text-sm text-gray-500 mb-2">28 Mei 2025 | Kegiatan</p>
-              <h3 class="font-semibold text-xl text-gray-800 mb-2">Lomba Cerdas Cermat Antar Kelas</h3>
-              <p class="text-gray-700 mb-4">Acara lomba antar kelas yang melibatkan seluruh siswa berjalan dengan antusias.</p>
-              <a href="#" class="text-blue-600 font-medium">Baca Selengkapnya</a>
+
+          <!-- Content -->
+          <div class="lg:w-1/2">
+            <h2 class="text-5xl md:text-6xl font-display font-black text-white mb-12 leading-tight tracking-tighter uppercase">Building <span class="text-maroon">Legends</span></h2>
+            <div class="space-y-10">
+                <p class="text-2xl text-slate-400 font-medium leading-relaxed italic border-l-4 border-gold pl-8 py-4 bg-white/5 rounded-r-3xl">
+                    "Kami tidak hanya mengajar teknologi, kami membentuk pemimpin masa depan yang berintegritas tinggi."
+                </p>
+                <div class="grid gap-8">
+                    <div class="flex items-start space-x-6 group">
+                        <div class="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-gold transition-all duration-500">
+                            <i class="fas fa-eye text-2xl text-gold group-hover:text-navy transition-colors"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2 uppercase tracking-widest">Vision</h4>
+                            <p class="text-slate-500 leading-relaxed">Menjadi kiblat pendidikan vokasi digital yang mengedepankan kualitas dan karakter di Asia Tenggara.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6 group">
+                        <div class="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-gold transition-all duration-500">
+                            <i class="fas fa-crosshairs text-2xl text-gold group-hover:text-navy transition-colors"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2 uppercase tracking-widest">Mission</h4>
+                            <p class="text-slate-500 leading-relaxed">Implementasi kurikulum berbasis proyek nyata dan kerja sama strategis dengan raksasa teknologi global.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section: Kontak & Denah Lokasi -->
-    <section id="kontak" class="py-16 bg-white">
-      <div class="container mx-auto px-4 text-center">
-        <h2 class="text-3xl font-bold text-gray-800 mb-8">Kontak Kami</h2>
-        <div class="flex flex-col md:flex-row md:space-x-8">
-          <!-- Form Kontak -->
-          <div class="md:w-1/2 mb-8 md:mb-0">
-            <form onsubmit="alert('Terima kasih! Pesan Anda telah terkirim.'); return false;" class="space-y-4">
-              <input type="text" placeholder="Nama" required class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
-              <input type="email" placeholder="Email" required class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
-              <textarea placeholder="Pesan" rows="4" required class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
-              <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Kirim Pesan</button>
-            </form>
+    <!-- Section: Statistics (Dynamic) -->
+    <section class="py-24 bg-white/5 border-y border-white/10">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-16">
+          <div class="text-center group" x-data="{ count: 0 }" x-init="setTimeout(() => { let target=1248, step=12; const timer=setInterval(() => { if(count<target) { count += step; } else { count = target; clearInterval(timer); } }, 20)}, 500)">
+            <h3 class="text-5xl md:text-7xl font-display font-black text-white mb-4 group-hover:text-gold transition-colors duration-500" x-text="count">0</h3>
+            <p class="text-gold font-bold uppercase tracking-[0.4em] text-[10px]">Students</p>
           </div>
-          <!-- Informasi Kontak & Peta -->
-          <div class="md:w-1/2 space-y-4 text-left">
-            <p class="flex items-center text-gray-700"><i class="fas fa-map-marker-alt mr-2 text-blue-600"></i> Jl. Pahlawan No.123, Jakarta</p>
-            <p class="flex items-center text-gray-700"><i class="fas fa-envelope mr-2 text-blue-600"></i> info@sekolahpremium.sch.id</p>
-            <p class="flex items-center text-gray-700"><i class="fas fa-phone mr-2 text-blue-600"></i> (021) 1234-5678</p>
-            <!-- Google Maps Iframe -->
-            <iframe src="https://maps.google.com/maps?q=sekolah%20jakarta&t=&z=15&ie=UTF8&iwloc=&output=embed" class="w-full h-56 rounded-lg shadow-md" allowfullscreen="" loading="lazy"></iframe>
+          <div class="text-center group" x-data="{ count: 0 }" x-init="setTimeout(() => { let target=68, step=1; const timer=setInterval(() => { if(count<target) { count += step; } else { count = target; clearInterval(timer); } }, 30)}, 700)">
+            <h3 class="text-5xl md:text-7xl font-display font-black text-white mb-4 group-hover:text-gold transition-colors duration-500" x-text="count">0</h3>
+            <p class="text-gold font-bold uppercase tracking-[0.4em] text-[10px]">Mentors</p>
+          </div>
+          <div class="text-center group" x-data="{ count: 0 }" x-init="setTimeout(() => { let target=36, step=1; const timer=setInterval(() => { if(count<target) { count += step; } else { count = target; clearInterval(timer); } }, 50)}, 900)">
+            <h3 class="text-5xl md:text-7xl font-display font-black text-white mb-4 group-hover:text-gold transition-colors duration-500" x-text="count">0</h3>
+            <p class="text-gold font-bold uppercase tracking-[0.4em] text-[10px]">Labs</p>
+          </div>
+          <div class="text-center group" x-data="{ count: 0 }" x-init="setTimeout(() => { let target=50, step=1; const timer=setInterval(() => { if(count<target) { count += step; } else { count = target; clearInterval(timer); } }, 40)}, 1100)">
+            <h3 class="text-5xl md:text-7xl font-display font-black text-white mb-4 group-hover:text-gold transition-colors duration-500" x-text="count + '+'">0</h3>
+            <p class="text-gold font-bold uppercase tracking-[0.4em] text-[10px]">Partners</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section: Footer -->
-    <footer class="bg-gray-800 py-6">
-      <div class="container mx-auto px-4 text-center text-gray-300">
-        <p class="mb-2">&copy; 2026 Sekolah Premium Modern. All rights reserved.</p>
-        <!-- Quick Links -->
-        <div class="space-x-4 mb-4">
-          <a href="#home" class="hover:text-white">Home</a>
-          <a href="#tentang" class="hover:text-white">Tentang</a>
-          <a href="#fasilitas" class="hover:text-white">Fasilitas</a>
-          <a href="#akademik" class="hover:text-white">Akademik</a>
-          <a href="#kontak" class="hover:text-white">Kontak</a>
+    <!-- Section: Jurusan (Modern Cards) -->
+    <section id="jurusan" class="py-40 bg-navy-dark relative">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mb-24">
+            <h2 class="text-5xl md:text-7xl font-display font-black text-white mb-8 tracking-tighter uppercase leading-[0.9]">Discover <span class="text-gold">Programs</span></h2>
+            <p class="text-xl text-slate-500 font-medium">Jalur spesialisasi yang disesuaikan dengan permintaan industri teknologi masa kini.</p>
         </div>
-        <!-- Social Icons -->
-        <div class="space-x-6">
-          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f fa-lg"></i></a>
-          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram fa-lg"></i></a>
-          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube fa-lg"></i></a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Card Component -->
+          <template x-for="(major, index) in [
+            { id: 'RPL', title: 'Software Engineering', icon: 'fa-code', desc: 'Membangun ekosistem aplikasi modern.' },
+            { id: 'TKJ', title: 'Cyber Security', icon: 'fa-user-shield', desc: 'Pertahanan infrastruktur data masa depan.' },
+            { id: 'MM', title: 'Creative Media', icon: 'fa-film', desc: 'Visual storytelling dan animasi digital.' },
+            { id: 'AKT', title: 'Cloud Accounting', icon: 'fa-cloud-meatball', desc: 'Manajemen finansial berbasis awan.' }
+          ]">
+            <div class="group bg-white/5 hover:bg-gold p-12 rounded-[3.5rem] border border-white/10 transition-all duration-700 shadow-xl hover:-translate-y-4">
+                <div class="w-20 h-20 bg-navy rounded-[2rem] flex items-center justify-center mb-12 shadow-2xl group-hover:scale-110 transition-transform duration-500 border border-gold/20">
+                    <i class="fas text-3xl text-gold" :class="major.icon"></i>
+                </div>
+                <h3 class="text-xs font-black text-gold uppercase tracking-[0.4em] mb-4 group-hover:text-navy transition-colors" x-text="major.id"></h3>
+                <h4 class="text-2xl font-display font-extrabold text-white mb-6 leading-tight group-hover:text-navy transition-colors" x-text="major.title"></h4>
+                <p class="text-slate-500 text-sm leading-relaxed group-hover:text-navy/70 transition-colors" x-text="major.desc"></p>
+            </div>
+          </template>
         </div>
       </div>
+    </section>
+
+    <!-- Section: Berita (Clean & Sharp) -->
+    <section id="berita" class="py-40 bg-white/5 border-y border-white/10 transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="flex items-end justify-between mb-24">
+                <h2 class="text-5xl md:text-6xl font-display font-black text-white tracking-tighter uppercase">Latest <span class="text-maroon">Updates</span></h2>
+                <a href="#" class="hidden md:block bg-white/5 hover:bg-white/10 text-white px-10 py-4 rounded-2xl font-black uppercase tracking-widest text-xs border border-white/10 transition-all">View All</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <template x-for="item in [
+                    { date: '15 MAY', title: 'National Robotic Champion', img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop' },
+                    { date: '10 MAY', title: 'Silicon Valley Workshop', img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop' },
+                    { date: '05 MAY', title: 'Tech Career Fair 2026', img: 'https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=800&auto=format&fit=crop' }
+                ]">
+                    <div class="group bg-navy rounded-[3rem] overflow-hidden border border-white/5 shadow-2xl hover:border-gold/30 transition-all duration-500">
+                        <div class="relative h-72 overflow-hidden">
+                            <img :src="item.img" class="w-full h-full object-cover grayscale transition duration-700 group-hover:scale-110 group-hover:grayscale-0">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-80"></div>
+                            <div class="absolute top-8 left-8 bg-gold text-navy font-black px-5 py-2 rounded-xl text-xs uppercase tracking-widest" x-text="item.date"></div>
+                        </div>
+                        <div class="p-12">
+                            <h3 class="text-2xl font-display font-black text-white mb-6 leading-tight group-hover:text-gold transition-colors" x-text="item.title"></h3>
+                            <a href="#" class="text-gold font-bold text-xs uppercase tracking-[0.3em] flex items-center group-hover:translate-x-4 transition-transform">Read Story <i class="fas fa-arrow-right ml-3 text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Galeri (Fullscreen Style) -->
+    <section id="galeri" class="py-40 bg-navy-dark overflow-hidden">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl md:text-7xl font-display font-black text-white mb-24 tracking-tighter uppercase text-center italic">Digital <span class="text-gold">Gallery</span></h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="space-y-8">
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-square"><img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-[3/4]"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                </div>
+                <div class="space-y-8 mt-20">
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-[3/4]"><img src="https://images.unsplash.com/photo-1524178232363-1fb28f74b583?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-square"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                </div>
+                <div class="space-y-8">
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-square"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-[3/4]"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                </div>
+                <div class="space-y-8 mt-20">
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-[3/4]"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl group border border-white/5 aspect-square"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Kontak (Cyber Style) -->
+    <section id="kontak" class="py-40 bg-navy relative transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto bg-navy-dark rounded-[4rem] shadow-[0_50px_100px_rgba(0,0,0,0.5)] overflow-hidden border border-white/5">
+                <div class="flex flex-col lg:flex-row">
+                    <!-- Info -->
+                    <div class="lg:w-1/3 bg-white/5 p-20 relative">
+                        <h2 class="text-4xl font-display font-black mb-16 text-white uppercase italic tracking-tighter">Get <span class="text-gold">In Touch</span></h2>
+                        <div class="space-y-12">
+                            <div class="group flex items-center space-x-6">
+                                <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center text-gold border border-white/5 group-hover:bg-gold group-hover:text-navy transition-all"><i class="fas fa-map-marker-alt text-xl"></i></div>
+                                <div><p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">HQ Location</p><p class="text-sm font-bold text-white">Jl. Pendidikan No. 123, Bandung</p></div>
+                            </div>
+                            <div class="group flex items-center space-x-6">
+                                <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center text-gold border border-white/5 group-hover:bg-gold group-hover:text-navy transition-all"><i class="fas fa-envelope text-xl"></i></div>
+                                <div><p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Official Email</p><p class="text-sm font-bold text-white">info@smknusantaradigital.sch.id</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Form -->
+                    <div class="lg:w-2/3 p-20">
+                        <form x-data="{ sent: false }" @submit.prevent="sent = true; setTimeout(() => sent = false, 5000)" class="space-y-10">
+                            <div x-show="sent" x-cloak class="bg-gold text-navy p-6 rounded-3xl font-black uppercase text-xs tracking-widest flex items-center animate__animated animate__fadeIn">
+                                <i class="fas fa-check-circle mr-4 text-xl"></i> Transmission Successful!
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-10">
+                                <div class="relative group">
+                                    <input type="text" placeholder="YOUR NAME" class="w-full bg-white/5 border-b-2 border-white/10 px-0 py-4 text-white font-bold focus:outline-none focus:border-gold transition-colors placeholder:text-slate-600 uppercase tracking-widest text-xs">
+                                </div>
+                                <div class="relative group">
+                                    <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-white/5 border-b-2 border-white/10 px-0 py-4 text-white font-bold focus:outline-none focus:border-gold transition-colors placeholder:text-slate-600 uppercase tracking-widest text-xs">
+                                </div>
+                            </div>
+                            <textarea rows="4" placeholder="HOW CAN WE HELP YOU?" class="w-full bg-white/5 border-b-2 border-white/10 px-0 py-4 text-white font-bold focus:outline-none focus:border-gold transition-colors placeholder:text-slate-600 uppercase tracking-widest text-xs"></textarea>
+                            <button type="submit" class="w-full bg-white text-navy py-6 rounded-3xl font-black uppercase tracking-[0.5em] text-sm hover:bg-gold transition-all active:scale-95 shadow-2xl">
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-dark pt-32 pb-16 text-slate-500">
+        <div class="container mx-auto px-6 text-center">
+            <div class="inline-flex items-center space-x-4 mb-16 opacity-50 grayscale hover:opacity-100 transition-all cursor-default">
+                <i class="fab fa-apple text-3xl text-white"></i>
+                <i class="fab fa-google text-2xl text-white"></i>
+                <i class="fab fa-microsoft text-2xl text-white"></i>
+                <i class="fab fa-github text-3xl text-white"></i>
+            </div>
+            <p class="max-w-2xl mx-auto mb-16 text-lg font-medium leading-relaxed italic">"Pendidikan adalah senjata paling ampuh untuk mengubah dunia, dan teknologi adalah percepatannya."</p>
+            <div class="flex flex-wrap justify-center gap-12 mb-20 text-[10px] font-black uppercase tracking-[0.3em]">
+                <a href="#home" class="text-white hover:text-gold transition">Start</a>
+                <a href="#profil" class="text-white hover:text-gold transition">Our Vision</a>
+                <a href="#jurusan" class="text-white hover:text-gold transition">Majors</a>
+                <a href="#berita" class="text-white hover:text-gold transition">News</a>
+                <a href="#kontak" class="text-white hover:text-gold transition">Join</a>
+            </div>
+            <div class="pt-16 border-t border-white/5 text-[9px] font-bold uppercase tracking-[0.5em]">
+                <p>&copy; 2026 SMK NUSANTARA DIGITAL. EXCELLENCE IN EVERY PIXEL.</p>
+            </div>
+        </div>
     </footer>
+
+    <!-- Back to Top Button -->
+    <button x-data="{ show: false }" 
+            @scroll.window="show = (window.pageYOffset > 500)"
+            x-show="show" x-cloak x-transition
+            @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="fixed bottom-12 right-12 w-16 h-16 bg-gold text-navy rounded-3xl shadow-[0_20px_50px_rgba(212,175,55,0.4)] z-50 flex items-center justify-center hover:scale-110 hover:-rotate-12 transition-all active:scale-90">
+        <i class="fas fa-chevron-up text-2xl"></i>
+    </button>
+
 </body>
 </html>
-```
